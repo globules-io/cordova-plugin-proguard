@@ -1,12 +1,15 @@
+// AGP 8 and AGP 9 both accept this name. AGP 9 rejects proguard-android.txt.
+def customProguardFile = 'src/main/assets/www/proguard-custom.txt'
+
 android {
   buildTypes {
     debug {
       minifyEnabled false
-      proguardFiles getDefaultProguardFile('proguard-android.txt'), 'src/main/assets/www/proguard-custom.txt'
+      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), customProguardFile
     }
     release {
       minifyEnabled true
-      proguardFiles getDefaultProguardFile('proguard-android.txt'), 'src/main/assets/www/proguard-custom.txt'
+      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), customProguardFile
     }
   }
 }
