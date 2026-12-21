@@ -1,8 +1,7 @@
 # To enable ProGuard in your project, edit project.properties
 # to define the proguard.config property as described in that file.
 # Add project specific ProGuard rules here.
-# By default, the flags in this file are appended to flags specified
-# in ${sdk.dir}/tools/proguard/proguard-android.txt
+# in the default Android rules from getDefaultProguardFile('proguard-android-optimize.txt')
 # You can edit the include path and order by changing the ProGuard
 # include property in project.properties.
 #
@@ -11,7 +10,9 @@
 
 # Add any project specific keep options here:
 #-dontshrink
-#-dontoptimize
+# The old default file proguard-android.txt included this. AGP 9 will not load
+# that file, so keep the same behavior here.
+-dontoptimize
 #-dontobfuscate
 
 # If your project uses WebView with JS, uncomment the following
